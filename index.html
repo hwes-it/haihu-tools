@@ -1,0 +1,125 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>海湖國小工具牆｜啟瑞老師</title><meta name="description" content="海湖國小午餐與資訊工具集中入口，搜尋、分類、收藏，一鍵開啟。">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#0b6e8c">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:"Microsoft JhengHei",system-ui,sans-serif;color:#123;background:linear-gradient(180deg,#dff3fb 0,#eef9f6 45%,#fff7e8 100%);min-height:100vh}
+header{position:relative;overflow:hidden;background:linear-gradient(120deg,#075e86,#0b8aa6 55%,#19b39b);color:#fff;padding:34px 18px 64px;text-align:center}
+header h1{margin:0;font-size:clamp(28px,5vw,46px);letter-spacing:.04em}header p{margin:10px auto 0;max-width:720px;opacity:.95;line-height:1.7}
+.wave{position:absolute;left:0;right:0;bottom:-2px;width:100%;height:54px}.deco{position:absolute;font-size:54px;opacity:.9}.d1{left:4%;top:18px}.d2{right:5%;top:14px}
+.searchbar{position:sticky;top:0;z-index:20;background:rgba(255,251,240,.96);backdrop-filter:blur(6px);border-bottom:3px solid #f2b544;padding:12px 14px}
+.searchwrap{max-width:980px;margin:auto;display:flex;gap:8px;align-items:center}.tag{background:#f7c948;border:2px solid #123;border-radius:999px;padding:7px 12px;font-weight:800;white-space:nowrap}
+.searchbox{flex:1;display:flex;background:#fff;border:3px solid #f08c1a;border-radius:999px;overflow:hidden}.searchbox input{flex:1;border:0;outline:0;padding:13px 16px;font-size:17px;min-width:0}
+.searchbox button{border:0;background:#f08c1a;color:#fff;font-weight:800;padding:0 20px;cursor:pointer}.clear{background:#fff!important;color:#123!important;font-size:20px;padding:0 10px!important}
+.count{max-width:980px;margin:8px auto 0;font-weight:700;color:#075e86}
+main{max-width:1180px;margin:auto;padding:20px 16px 50px}.cats{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:6px 0 18px}
+.cat{border:2px solid #0b6e8c;background:#fff;color:#075e86;border-radius:999px;padding:9px 15px;font-weight:800;cursor:pointer}.cat.on{background:#0b6e8c;color:#fff}
+.spacer{flex:1}select,.viewbtn{border:2px solid #b9d9e2;background:#fff;border-radius:10px;padding:9px 11px;font-weight:700;cursor:pointer}.viewbtn.on{background:#dff3fb;border-color:#0b6e8c}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}.grid.list{grid-template-columns:1fr}
+.card{background:#fff;border:2px solid #123;border-radius:18px;overflow:hidden;box-shadow:5px 6px 0 rgba(7,94,134,.18);display:flex;flex-direction:column;transition:transform .15s}.card:hover{transform:translateY(-3px) rotate(-.2deg)}
+.thumb{height:128px;display:flex;align-items:center;justify-content:center;font-size:64px;position:relative}.thumb .no{position:absolute;left:12px;top:10px;background:#fff;border:2px solid #123;border-radius:999px;padding:2px 9px;font-size:13px;font-weight:900}
+.thumb .badge{position:absolute;right:12px;top:10px;background:#e63946;color:#fff;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:900}
+.body{padding:16px 18px 14px;flex:1}.catlabel{font-size:13px;font-weight:900;color:#0b6e8c}.body h2{margin:5px 0 8px;font-size:21px}.body p{margin:0;color:#456;line-height:1.65;font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.tags span{background:#eef6f8;border-radius:999px;padding:3px 9px;font-size:12px;color:#356}
+.foot{display:flex;gap:8px;padding:0 16px 16px}.foot button,.foot a{border:2px solid #123;border-radius:10px;background:#fff;padding:9px 12px;font-weight:800;cursor:pointer;text-decoration:none;color:#123;font-size:14px}
+.foot .open{flex:1;text-align:center;background:#f08c1a;color:#fff}.foot .fav.on{background:#ffe3ec}
+.grid.list .card{flex-direction:row}.grid.list .thumb{width:150px;height:auto;min-height:150px}.grid.list .body{flex:1}.grid.list .foot{flex-direction:column;justify-content:center;padding:16px}
+.empty{text-align:center;padding:60px 10px;color:#567;font-size:18px}footer{text-align:center;color:#567;padding:24px;line-height:1.8}
+@media(max-width:640px){.tag{display:none}.grid{grid-template-columns:1fr}.grid.list .card{flex-direction:column}.grid.list .thumb{width:auto}.deco{font-size:36px}}
+</style></head><body>
+<header><div class="deco d1">🐬</div><div class="deco d2">⛵</div>
+<h1>🌊 海湖國小工具牆</h1><p>午餐與資訊工具都在這裡：搜尋、分類、收藏，一鍵開啟。<br>海湖國小・啟瑞老師</p>
+<svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="M0,35 C240,60 480,5 720,30 C960,55 1200,10 1440,35 L1440,60 L0,60 Z" fill="#fffaf0"/></svg></header>
+
+<div class="searchbar"><div class="searchwrap"><span class="tag">🔎 搜尋工具</span>
+<div class="searchbox"><input id="q" placeholder="輸入關鍵字，例如：iPad、午餐、排課…" autocomplete="off">
+<button class="clear" id="clear" title="清除">×</button><button id="go">搜尋</button></div></div>
+<div class="count" id="count"></div></div>
+
+<main>
+<div class="cats" id="cats"></div>
+<div class="grid" id="grid"></div>
+<div class="empty" id="empty" hidden>找不到符合的工具，換個關鍵字試試 🌊</div>
+</main>
+<footer>海湖國小工具牆・啟瑞老師<br>介面概念參考阿凱老師工具牆，內容為海湖國小自製工具。</footer>
+
+<script>
+const TOOLS=[
+{id:1,name:"午秘資訊業務儀表板",cat:["lunch","info"],icon:"🌊",color:"#dff3fb",date:"2026-12-18",badge:"NEW",desc:"每天／每週／每月／每學期工作清單、定期範本、手 key 待辦與工具卡入口。",tags:["工作清單","待辦","入口"],url:"https://hwes-it.github.io/haihu-dashboard/"},
+{id:2,name:"午餐及天天安心整合系統",cat:["lunch"],icon:"🍱",color:"#ffe8cc",date:"2026-12-18",badge:"NEW",desc:"月報表、每日明細、對帳單、出納、基燃費、菜單溫度、廚房日誌、供餐異常全整合。",tags:["午餐","天天安心","對帳單","菜單"],url:"https://hwes-it.github.io/haihu-lunch-system/"},
+{id:3,name:"iPad 電量監控站",cat:["info"],icon:"🔋",color:"#e3f6df",date:"2026-12-13",desc:"250 台 iPad 全監控，每 30 分鐘自動向 Jamf 抓電量，低電量與失聯提醒、LINE 文案。",tags:["iPad","Jamf","電量","充電車"],url:"https://hwes-it.github.io/haihu-ipad-battery/"},
+{id:4,name:"排課系統",cat:["info"],icon:"🗓️",color:"#e8e4ff",date:"2026-12-16",desc:"一天 7 節、全校 420 節自動排課、綁定課程、衝堂核對、拖拉微調、調代課與鐘點統計。",tags:["排課","調代課","課表"],url:"https://hwes-it.github.io/haihu-schedule/"},
+{id:5,name:"弱勢生補助整合系統",cat:["lunch"],icon:"🍞",color:"#fff0d6",date:"2026-12-16",desc:"弱勢生審查大總表、身分別統計、一鍵印領清冊、幸福早餐領用打勾。",tags:["弱勢生","補助","幸福早餐","印領清冊"],url:"https://hwes-it.github.io/haihu-subsidy/"},
+{id:6,name:"用餐人數／換麵包",cat:["lunch"],icon:"🥖",color:"#ffe9f2",date:"2026-12-15",desc:"各班用餐人數調整、戶外教育換麵包統計、乳品文案與活動一週前提醒。",tags:["用餐人數","換麵包","戶外教育"],url:"https://hwes-it.github.io/haihu-lunch/"},
+{id:7,name:"教室資訊設備盤點",cat:["info"],icon:"📸",color:"#dff6f0",date:"2026-12-12",desc:"多人共用盤點，拍照辨識財產標籤、防重複與搬教室提示，一鍵產 Excel。",tags:["盤點","財產","拍照辨識"],url:"https://hwes-it.github.io/haihu-inventory/"},
+{id:8,name:"動支及黏存單",cat:["info"],icon:"🧾",color:"#fff3c4",date:"2026-12-12",desc:"海湖格式動支黏存單、報價單辨識、領據、薪資動支、支出分攤，常用一鍵帶入。",tags:["動支","黏存單","領據","薪資"],url:"https://hwes-it.github.io/haihu-budget/"},
+{id:9,name:"考卷格式校正",cat:["info"],icon:"📝",color:"#e6f0ff",date:"2026-12-12",desc:"上傳 Word 考卷自動套海湖表頭、B4／A4／A3 欄數、字型行距，輸出 Word／PDF。",tags:["考卷","Word","格式"],url:"https://hwes-it.github.io/haihu-exam-format/"},
+{id:10,name:"班級小管家",cat:["info"],icon:"🏫",color:"#ffe4e1",date:"2026-12-13",desc:"加扣分、抽籤、分組、計時等 17 個班級經營功能，學校帳號雲端同步。",tags:["班級經營","抽籤","分組"],url:"https://hwes-it.github.io/haihu-class/"},
+{id:11,name:"簽呈產生器",cat:["info"],icon:"✍️",color:"#ece7ff",date:"2026-12-14",desc:"貼主旨、說明、擬辦即時預覽產 Word，財產報廢表格資本門／非消耗品分組。",tags:["簽呈","財產報廢","Word"],url:"https://hwes-it.github.io/haihu-sign/"},
+{id:12,name:"海湖天空島",cat:["info"],icon:"🐬",color:"#d9f4ff",date:"2026-12-12",desc:"海豚、帆船、孔子、雙語、獨輪車，海湖特色浮空島嶼探索。",tags:["天空島","海豚","帆船"],url:"https://hwes-it.github.io/haihu-island/"}
+];
+const CATS=[["all","全部"],["fav","♡ 我的收藏"],["lunch","🍱 午餐相關"],["info","🔧 資訊相關"]];
+let cat="all",view="card",sort="rec";
+let favs=new Set(JSON.parse(localStorage.getItem("haihu-tools-favs")||"[]"));
+const $=id=>document.getElementById(id);
+const params=new URLSearchParams(location.search);
+if(params.get("q"))$("q").value=params.get("q");
+if(params.get("category"))cat=params.get("category");
+
+function catName(c){return c==="lunch"?"🍱 午餐相關":"🔧 資訊相關"}
+function renderCats(){
+ $("cats").innerHTML=CATS.map(([k,label])=>{
+  const n=k==="all"?TOOLS.length:k==="fav"?favs.size:TOOLS.filter(t=>t.cat.includes(k)).length;
+  return `<button class="cat ${cat===k?"on":""}" data-cat="${k}">${label} ${n}</button>`}).join("")
+ +`<span class="spacer"></span>
+ <select id="sort"><option value="rec">推薦排序</option><option value="new">最新上架</option><option value="name">名稱 A-Z</option></select>
+ <button class="viewbtn ${view==="card"?"on":""}" data-view="card">▦ 卡片</button>
+ <button class="viewbtn ${view==="list"?"on":""}" data-view="list">☰ 列表</button>`;
+ $("sort").value=sort;
+ document.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{cat=b.dataset.cat;syncUrl();render()});
+ document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{view=b.dataset.view;render()});
+ $("sort").onchange=e=>{sort=e.target.value;render()};
+}
+function syncUrl(){
+ const p=new URLSearchParams();const q=$("q").value.trim();
+ if(q)p.set("q",q);if(cat!=="all")p.set("category",cat);
+ history.replaceState(null,"",p.toString()?"?"+p:location.pathname);
+}
+function filtered(){
+ const q=$("q").value.trim().toLowerCase();
+ let list=TOOLS.filter(t=>{
+  if(cat==="fav"&&!favs.has(t.id))return false;
+  if((cat==="lunch"||cat==="info")&&!t.cat.includes(cat))return false;
+  if(!q)return true;
+  return (t.name+t.desc+t.tags.join(" ")).toLowerCase().includes(q);
+ });
+ if(sort==="new")list=[...list].sort((a,b)=>b.date.localeCompare(a.date));
+ if(sort==="name")list=[...list].sort((a,b)=>a.name.localeCompare(b.name,"zh-Hant"));
+ return list;
+}
+function render(){
+ renderCats();
+ const list=filtered();
+ $("count").textContent=`✨ 找到 ${list.length} 個工具（共 ${TOOLS.length} 個）`;
+ $("empty").hidden=list.length>0;
+ $("grid").className="grid"+(view==="list"?" list":"");
+ $("grid").innerHTML=list.map(t=>`<article class="card">
+  <div class="thumb" style="background:${t.color}"><span class="no">#${t.id}</span>${t.badge?`<span class="badge">${t.badge}</span>`:""}${t.icon}</div>
+  <div class="body"><div class="catlabel">${t.cat.map(catName).join("・")}</div><h2>${t.name}</h2><p>${t.desc}</p>
+  <div class="tags">${t.tags.map(x=>`<span>${x}</span>`).join("")}<span>📅 ${t.date}</span></div></div>
+  <div class="foot"><button data-share="${t.id}">分享</button>
+  <button class="fav ${favs.has(t.id)?"on":""}" data-fav="${t.id}">${favs.has(t.id)?"♥":"♡"} 收藏</button>
+  <a class="open" href="${t.url}" target="_blank" rel="noopener">開啟 →</a></div></article>`).join("");
+ document.querySelectorAll("[data-fav]").forEach(b=>b.onclick=()=>{
+  const id=+b.dataset.fav;favs.has(id)?favs.delete(id):favs.add(id);
+  localStorage.setItem("haihu-tools-favs",JSON.stringify([...favs]));render();});
+ document.querySelectorAll("[data-share]").forEach(b=>b.onclick=async()=>{
+  const t=TOOLS.find(x=>x.id==b.dataset.share);
+  try{await navigator.clipboard.writeText(`${t.name} ${t.url}`);b.textContent="已複製✓";setTimeout(()=>b.textContent="分享",1500)}
+  catch(e){prompt("複製連結",t.url)}});
+}
+$("q").addEventListener("input",()=>{syncUrl();render()});
+$("clear").onclick=()=>{$("q").value="";syncUrl();render();$("q").focus()};
+$("go").onclick=()=>document.querySelector("main").scrollIntoView({behavior:"smooth"});
+render();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script></body></html>
